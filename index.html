@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GypsophilaOwO · 开发作品集</title>
+  <meta name="description" content="GypsophilaOwO 的开发作品集，记录 Java 后端、Web 应用与 AI 实践。">
+  <style>
+    *{box-sizing:border-box}
+    :root{--paper:#f9f8f4;--ink:#202e29;--sub:#52635c;--line:#ccd4cd;--accent:#5b478e}
+    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+    .wrap{width:min(1120px,88%);margin:auto}
+    nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    nav{padding:24px 0;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:9px;letter-spacing:-.4px;font-size:18px;font-weight:700}
+    .mark{color:var(--accent);font-size:30px;line-height:1}
+    a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+    a:hover{color:var(--accent)}
+    .hero{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:24px;padding:clamp(40px,6vw,82px) 0}
+    .label,footer{font:13px/1.6 Consolas,monospace;letter-spacing:1px;color:var(--accent)}
+    h1,h2,h3,p{margin:0}
+    h1{font:normal clamp(54px,7.6vw,100px)/1.2 Georgia,serif;letter-spacing:-.065em;margin:14px 0 18px}
+    p{color:var(--sub);max-width:36em}
+    .intro{font-size:clamp(17px,1.5vw,20px)}
+    .button{display:inline-block;background:var(--ink);color:white;border-radius:30px;padding:10px 22px;text-decoration:none;font-weight:500;margin-top:26px}
+    .button:hover{color:white;background:var(--accent)}
+    .art{width:100%;display:block;max-width:395px;margin:auto}
+    h2{font-size:18px;font-weight:600}
+    .row{padding-bottom:14px;border-bottom:1px solid var(--line)}
+    article{padding:36px 0 50px;display:grid;grid-template-columns:1fr 1.25fr;gap:5%}
+    h3{font:normal clamp(28px,3.3vw,44px)/1.2 Georgia,serif;letter-spacing:-.03em;margin-bottom:10px}
+    .stack{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+    .stack span{border:1px solid var(--line);border-radius:24px;padding:3px 12px;font-size:13px}
+    footer{padding:22px 0 32px;border-top:1px solid var(--line);letter-spacing:0;color:var(--sub)}
+    @media(max-width:760px){
+      .hero,article{grid-template-columns:1fr;gap:24px}
+      .hero{padding:44px 0 28px}
+      h1{font-size:11.9vw}
+      .art{max-width:280px}
+      article{padding:26px 0 40px}
+      nav{padding:18px 0;font-size:14px}
+      .brand{font-size:16px}
+      footer{flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="主导航">
+      <span class="brand"><span class="mark" aria-hidden="true">✳</span>GypsophilaOwO</span>
+      <a href="https://github.com/GypsophilaOwO">GitHub ↗</a>
+    </nav>
+    <main>
+      <section class="hero" aria-labelledby="profile">
+        <div>
+          <div class="label">DEVELOPER PORTFOLIO</div>
+          <h1 id="profile">GypsophilaOwO</h1>
+          <p class="intro">我用 Java 开发后端，用 React 搭建界面，也在探索怎样把 AI 用到日常工具中。</p>
+          <a class="button" href="#projects">浏览作品　↓</a>
+        </div>
+        <svg class="art" viewBox="0 0 380 302" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#dad3f3"/><stop offset="1" stop-color="#b5c8cd"/></linearGradient>
+            <g id="bloom" fill="#fffef8" stroke="#73698c" stroke-width=".6">
+              <path d="M0 -5C-9 -13 -15 -1 -7 2C-15 9 -4 15 0 7C6 16 14 7 7 2C18 -3 8 -13 3 -5C7 -16 -6 -16 0 -5Z"/>
+              <circle r="2.6" fill="#e3be60"/>
+            </g>
+            <g id="sprig">
+              <path d="M0 0Q6 -45 -10 -100M0 -28Q19 -63 39 -69M0 -47Q-16 -74 -43 -78M-4 -72L14 -95M20 -59L21 -78" stroke="#3f6153" stroke-width="1.5" fill="none"/>
+              <use href="#bloom" transform="translate(-10 -100) rotate(-12)"/>
+              <use href="#bloom" transform="translate(-43 -78) scale(.78)"/>
+              <use href="#bloom" transform="translate(14 -95) scale(.62)"/>
+              <use href="#bloom" transform="translate(39 -69) scale(.94)"/>
+              <use href="#bloom" transform="translate(21 -78) scale(.58)"/>
+            </g>
+          </defs>
+          <rect x="10" y="24" width="360" height="264" rx="132" fill="url(#sky)"/>
+          <circle cx="189" cy="155" r="117" fill="none" stroke="#f6f4ff" stroke-dasharray="2 5"/>
+          <path d="M188 288Q179 187 122 165M199 288Q194 180 252 151M192 288Q207 174 185 111M196 288Q174 218 98 222M204 287L277 212" stroke="#3f6153" stroke-width="2" fill="none"/>
+          <g fill="#4f7964"><path d="M188 264Q163 258 157 220Q182 233 188 264M205 248Q204 211 245 194Q227 229 205 248M197 212Q167 191 165 158Q194 176 197 212"/></g>
+          <use href="#sprig" transform="translate(122 165) rotate(-20)"/>
+          <use href="#sprig" transform="translate(185 111) rotate(8)"/>
+          <use href="#sprig" transform="translate(252 151) rotate(31)"/>
+          <use href="#sprig" transform="translate(98 222) rotate(-38) scale(.8)"/>
+          <use href="#sprig" transform="translate(277 212) rotate(38) scale(.76)"/>
+          <use href="#sprig" transform="translate(199 192) scale(.68)"/>
+        </svg>
+      </section>
+      <section id="projects" aria-labelledby="heading">
+        <div class="row"><h2 id="heading">精选项目</h2><span class="label">SELECTED WORK</span></div>
+        <article>
+          <div><h3>FoodSurveillance</h3><strong>食安智能溯源与 AI 预警平台</strong></div>
+          <div>
+            <p>一批原料出了问题，哪些菜品和门店会受到影响？平台把进货、投料和供餐记录串联起来，支持按批次反向追溯，也能辅助识别配料表和记录巡检结果。</p>
+            <div class="stack"><span>Spring Boot</span><span>React</span><span>FastAPI</span><span>MySQL</span></div>
+            <a href="https://github.com/GypsophilaOwO/Food-Surveillance">查看项目源码 ↗</a>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer><span>© GypsophilaOwO</span><a href="https://github.com/GypsophilaOwO?tab=repositories">全部仓库 ↗</a></footer>
+  </div>
+</body>
+</html>
