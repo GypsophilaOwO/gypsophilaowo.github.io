@@ -4,7 +4,7 @@
   const root=document.documentElement;
   const container=document.querySelector('#sculpture');
   const canvas=document.querySelector('#field');
-  const poster=container.querySelector('.stills img');
+  const stills=container.querySelector('.stills');
   const surface=document.querySelector('.art-input');
   const hero=document.querySelector('.hero');
   const muted=matchMedia('(prefers-reduced-motion: reduce)');
@@ -225,10 +225,29 @@
   }
 
   let from=0, to=0, samples=0, accumulated=0, reduced=0;
-  function showStill(force) {
+  // Keep the last complete frame visible until its full-resolution replacement is ready.
+  let pending=null;
+  function showStill() {
     const url='./assets/form-'+scene+'.webp';
-    if(force || poster.getAttribute('src')!==url)poster.src=url;
-    root.classList.remove('interactive');
+    if(stills.querySelector('img')?.getAttribute('src')===url){
+      pending=null;
+      root.classList.remove('interactive');
+      return;
+    }
+    if(pending?.getAttribute('src')===url)return;
+    const image=new Image(1440,1440);
+    pending=image;
+    image.alt='';
+    image.fetchPriority='high';
+    image.onload=async()=>{
+      if(image.decode)try{await image.decode();}catch{/* load has already completed */}
+      if(pending!==image)return;
+      pending=null;
+      stills.replaceChildren(image);
+      root.classList.remove('interactive');
+    };
+    image.onerror=()=>{if(pending===image)pending=null;};
+    image.src=url;
   }
   function draw(ts) {
     frame=0;
@@ -250,8 +269,9 @@
       renderer.draw(from,to,progress);
     } catch(err){
       console.warn('Particle renderer interrupted',err);
-      renderer=null;showStill(true);return;
+      renderer=null;showStill();return;
     }
+    pending=null;
     if(!root.classList.contains('interactive'))root.classList.add('interactive');
     if(progress>=1){from=to;transition=-1;}
     if(transition<0&&scene!==from){
@@ -276,20 +296,17 @@
       try { renderer=buildRenderer(); }
       catch(err) { console.warn('Static scene enabled',err); }
     }
+    if(!renderer)showStill();
     start();
   }
   function change(index) {
-    let src='./assets/form-'+index+'.webp';
     scene=index;
     if(paused||!renderer) {
       from=to=index;transition=-1;
-      showStill(false);
+      showStill();
       if(!paused)container.animate([{opacity:.38,scale:'.95'},{opacity:1,scale:'1'}],{duration:680,easing:'ease-out'});
     } else {
       if(transition<.07){to=index;transition=from===to?-1:0;}
-      const nextImage=new Image();
-      nextImage.onload=()=>{ if(index===scene&&root.classList.contains('interactive'))poster.src=src; };
-      nextImage.src=src;
     }
     turn=pitch=0;
   }
@@ -298,7 +315,9 @@
     root.classList.toggle('still',value);
     if(value){
       cancelAnimationFrame(frame);
-      if(transition>=0){from=to=scene;transition=-1; showStill(true);}
+      if(transition>=0||!root.classList.contains('interactive')){
+        from=to=scene;transition=-1;showStill();
+      }
     } else init();
   }
   function react(e) {
@@ -306,14 +325,14 @@
     const box=hero.getBoundingClientRect();
     tiltX=((e.clientX-box.left)/box.width-.53)*.36;
     tiltY=((e.clientY-box.top)/box.height-.5)*.34;
-    if(!renderer)poster.parentElement.style.translate=tiltX*48+'px '+tiltY*36+'px';
+    if(!renderer)stills.style.translate=tiltX*48+'px '+tiltY*36+'px';
     const art=container.getBoundingClientRect();
     cursorX=((e.clientX-art.left)/art.width-.5)/.28125;
     cursorY=(.5-(e.clientY-art.top)/art.height)/.28125;
     brush=e.target.closest('.art-input')?1:0;
   }
   hero.addEventListener('pointermove',react,{passive:true});
-  hero.addEventListener('pointerleave',()=>{tiltX=tiltY=brush=0;poster.parentElement.style.translate='';});
+  hero.addEventListener('pointerleave',()=>{tiltX=tiltY=brush=0;stills.style.translate='';});
   surface.addEventListener('pointerdown',e=>{
     if(paused||!e.isPrimary||e.button!==0)return;
     brush=0;grab={x:e.clientX,y:e.clientY,turn,pitch,id:e.pointerId};
@@ -323,7 +342,7 @@
     if(!grab||e.pointerId!==grab.id)return;
     turn=grab.turn+Math.max(-1.36,Math.min(1.36,(e.clientX-grab.x)*.006));
     pitch=grab.pitch-Math.max(-.78,Math.min(.78,(e.clientY-grab.y)*.004));
-    if(!renderer)poster.parentElement.style.rotate=turn*16+'deg';
+    if(!renderer)stills.style.rotate=turn*16+'deg';
   });
   surface.addEventListener('pointerup',e=>{
     if(!grab||e.pointerId!==grab.id)return;
@@ -331,12 +350,12 @@
     grab=null;
     if(Math.hypot(dx,dy)<8){
       burst=clock;
-      if(!renderer) poster.parentElement.animate([{scale:'1'},{scale:'1.13'},{scale:'1'}],{duration:875});
+      if(!renderer) stills.animate([{scale:'1'},{scale:'1.13'},{scale:'1'}],{duration:875});
       document.dispatchEvent(new Event('spark'));
     }else if(e.pointerType==='touch' && Math.abs(dx)>66 && Math.abs(dx)>1.6*Math.abs(dy)){
       document.querySelector(dx<0?'.next':'.prev').click();
     }
-    poster.parentElement.style.rotate='';
+    stills.style.rotate='';
   });
   surface.addEventListener('lostpointercapture',()=>{grab=null;});
   window.addEventListener('resize',()=>{dirty=true;});
@@ -347,7 +366,7 @@
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
     cancelAnimationFrame(frame);
-    renderer=null;showStill(true);
+    renderer=null;showStill();
   });
   canvas.addEventListener('webglcontextrestored',()=>{
     dirty=true;from=to=scene;transition=-1;init();

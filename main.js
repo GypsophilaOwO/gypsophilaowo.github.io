@@ -141,11 +141,19 @@
     $('.scene-title').textContent=tr(...scenes[scene]);
     $('.counter b').textContent='0'+(scene+1);
   }
+  // This path also works if the renderer script itself didn't arrive.
+  function changeArtwork() {
+    if(window.particleSky){window.particleSky.change(scene);return;}
+    const id=scene, image=new Image(1440,1440);
+    image.alt='';
+    image.onload=()=>{if(id===scene)$('.stills').replaceChildren(image);};
+    image.src='./assets/form-'+id+'.webp';
+  }
+  if(!window.particleSky)changeArtwork();
   function changeScene(direction) {
     scene=(scene+direction+scenes.length)%scenes.length;
     root.dataset.scene=scene;
-    window.particleSky?.change(scene);
-    if(!window.particleSky) $('.stills img').src='./assets/form-'+scene+'.webp';
+    changeArtwork();
     caption();chime();
     if(!paused){
       $('.scene-title').animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:620,easing:'cubic-bezier(.25,1,.45,1)'});

@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://gypsophilaowo.cn/">
   <meta property="og:image" content="https://gypsophilaowo.cn/assets/cover.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/flower.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer fetchpriority="high" src="./assets/sculptures.js"></script>
+  <script defer fetchpriority="high" src="./sky.js"></script>
+  <script defer fetchpriority="high" src="./main.js"></script>
+  <link rel="preload" as="image" media="(prefers-reduced-motion: reduce)" href="./assets/form-0.webp">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/manrope-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/instrument-italic.woff2">
-  <link rel="preload" as="image" href="./assets/form-0.webp">
-  <link rel="stylesheet" href="./style.css">
   <noscript><style>.scene-bar,.waves,.lang,.divider,.menu,#case-open,.choices{display:none!important}.tools .github{display:flex}</style></noscript>
-  <script defer src="./assets/sculptures.js"></script>
-  <script defer src="./sky.js"></script>
-  <script defer src="./main.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +73,7 @@
         </div>
         <div id="sculpture">
           <div class="stills">
-            <img fetchpriority="high" src="./assets/form-0.webp" width="1440" height="1440" alt="">
+            <noscript><img fetchpriority="high" src="./assets/form-0.webp" width="1440" height="1440" alt=""></noscript>
           </div>
           <canvas id="field"></canvas>
         </div>
@@ -127,7 +127,7 @@
       </div>
       <article class="work reveal" aria-labelledby="project-name">
         <div class="work-art">
-          <img loading="lazy" class="kitchen" src="./assets/kitchen.jpg" alt="" width="1152" height="864">
+          <img loading="lazy" fetchpriority="low" class="kitchen" src="./assets/kitchen.jpg" alt="" width="1152" height="864">
           <div class="mini" aria-label="批次追溯交互示例" data-label="Interactive traceability example">
             <div class="mini-head"><div class="mini-logo"><svg class="ico"><use href="#leaf"/></svg> FoodSurveillance</div><span data-en="Demo data">模拟数据</span></div>
             <div class="mini-row">
