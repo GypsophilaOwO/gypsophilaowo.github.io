@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48" fill="none" stroke="#c0abff" stroke-width="1.85">
+  <g id="petals"><ellipse rx="7.2" ry="21.5"/><ellipse rx="7.2" ry="21.5" transform="rotate(45)"/></g>
+  <use href="#petals" transform="rotate(90)"/>
+  <circle r="4" fill="#d6c8ff" stroke="none"/>
+</svg>

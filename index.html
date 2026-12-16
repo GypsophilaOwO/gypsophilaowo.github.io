@@ -1,105 +1,216 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-scene="0">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090911">
   <title>GypsophilaOwO · 开发作品集</title>
-  <meta name="description" content="GypsophilaOwO 的开发作品集，记录 Java 后端、Web 应用与 AI 实践。">
-  <style>
-    *{box-sizing:border-box}
-    :root{--paper:#f9f8f4;--ink:#202e29;--sub:#52635c;--line:#ccd4cd;--accent:#5b478e}
-    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
-    .wrap{width:min(1120px,88%);margin:auto}
-    nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    nav{padding:24px 0;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:9px;letter-spacing:-.4px;font-size:18px;font-weight:700}
-    .mark{color:var(--accent);font-size:30px;line-height:1}
-    a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
-    a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-    a:hover{color:var(--accent)}
-    .hero{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:24px;padding:clamp(40px,6vw,82px) 0}
-    .label,footer{font:13px/1.6 Consolas,monospace;letter-spacing:1px;color:var(--accent)}
-    h1,h2,h3,p{margin:0}
-    h1{font:normal clamp(54px,7.6vw,100px)/1.2 Georgia,serif;letter-spacing:-.065em;margin:14px 0 18px}
-    p{color:var(--sub);max-width:36em}
-    .intro{font-size:clamp(17px,1.5vw,20px)}
-    .button{display:inline-block;background:var(--ink);color:white;border-radius:30px;padding:10px 22px;text-decoration:none;font-weight:500;margin-top:26px}
-    .button:hover{color:white;background:var(--accent)}
-    .art{width:100%;display:block;max-width:395px;margin:auto}
-    h2{font-size:18px;font-weight:600}
-    .row{padding-bottom:14px;border-bottom:1px solid var(--line)}
-    article{padding:36px 0 50px;display:grid;grid-template-columns:1fr 1.25fr;gap:5%}
-    h3{font:normal clamp(28px,3.3vw,44px)/1.2 Georgia,serif;letter-spacing:-.03em;margin-bottom:10px}
-    .stack{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
-    .stack span{border:1px solid var(--line);border-radius:24px;padding:3px 12px;font-size:13px}
-    footer{padding:22px 0 32px;border-top:1px solid var(--line);letter-spacing:0;color:var(--sub)}
-    @media(max-width:760px){
-      .hero,article{grid-template-columns:1fr;gap:24px}
-      .hero{padding:44px 0 28px}
-      h1{font-size:11.9vw}
-      .art{max-width:280px}
-      article{padding:26px 0 40px}
-      nav{padding:18px 0;font-size:14px}
-      .brand{font-size:16px}
-      footer{flex-wrap:wrap}
-    }
-  </style>
+  <meta name="description" content="GypsophilaOwO 的个人开发作品集，记录 Java 后端、React 交互和 AI 应用实践。体验 FoodSurveillance 的原料批次追溯。">
+  <link rel="canonical" href="https://gypsophilaowo.cn/">
+  <meta property="og:title" content="GypsophilaOwO · 开发作品集">
+  <meta property="og:description" content="Java · React · AI。浏览我的互动作品和开发记录。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gypsophilaowo.cn/">
+  <meta property="og:image" content="https://gypsophilaowo.cn/assets/cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/flower.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/manrope-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/instrument-italic.woff2">
+  <link rel="preload" as="image" href="./assets/form-0.webp">
+  <link rel="stylesheet" href="./style.css">
+  <noscript><style>.scene-bar,.waves,.lang,.divider,.menu,#case-open,.choices{display:none!important}.tools .github{display:flex}</style></noscript>
+  <script defer src="./assets/sculptures.js"></script>
+  <script defer src="./sky.js"></script>
+  <script defer src="./main.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <nav aria-label="主导航">
-      <span class="brand"><span class="mark" aria-hidden="true">✳</span>GypsophilaOwO</span>
-      <a href="https://github.com/GypsophilaOwO">GitHub ↗</a>
-    </nav>
-    <main>
-      <section class="hero" aria-labelledby="profile">
-        <div>
-          <div class="label">DEVELOPER PORTFOLIO</div>
-          <h1 id="profile">GypsophilaOwO</h1>
-          <p class="intro">我用 Java 开发后端，用 React 搭建界面，也在探索怎样把 AI 用到日常工具中。</p>
-          <a class="button" href="#projects">浏览作品　↓</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="git" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.8-.25.8-.56v-2.18c-3.25.7-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.17.09 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98a2.5 2.5 0 0 1 .74-1.56C7.3 17.08 4.6 16.09 4.6 11.62c0-1.27.45-2.32 1.2-3.14-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.84 0c2.21-1.51 3.19-1.2 3.19-1.2.63 1.61.23 2.79.11 3.08a4.5 4.5 0 0 1 1.2 3.14c0 4.48-2.72 5.45-5.32 5.74.42.36.79 1.07.79 2.17v3.21c0 .31.21.68.81.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="star" viewBox="0 0 36 36"><path d="M18 0C19.5 14.8 21 16.5 36 18 21 19.5 19.5 21 18 36 16.5 21 15 19.5 0 18 15 16.5 16.5 15 18 0" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C1 6 14 9 20 3c2 10-2 19-13 16M4 21l11-10"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5v14"/></symbol>
+  </svg>
+
+  <a class="skip" href="#projects" data-en="Skip to work">跳到精选作品</a>
+  <header class="header">
+    <div class="bounds bar">
+      <a class="brand" href="#home" aria-label="GypsophilaOwO">
+        <img src="./assets/flower.svg" width="35" height="35" alt="">GypsophilaOwO
+      </a>
+      <nav id="navigation" class="nav" aria-label="主导航" data-label="Navigation">
+        <a href="#home" aria-current="location" data-en="Home">首页</a>
+        <a href="#projects" data-en="Work">作品</a>
+        <a href="#about" data-en="About">关于我</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="sound" class="waves" aria-pressed="false" aria-label="环境音乐" data-label="Ambient music" title="环境音乐" disabled>
+          <i></i><i></i><i></i><i></i><i></i>
+        </button>
+        <span class="divider"></span>
+        <button type="button" class="lang" aria-label="Switch to English" id="language">EN</button>
+        <a class="github pill" href="https://github.com/GypsophilaOwO" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg class="ico"><use href="#git"/></svg><span>GitHub</span><svg class="ico external"><use href="#up-right"/></svg>
+        </a>
+        <button type="button" class="menu" aria-label="导航菜单" data-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-labelledby="profile">
+      <div class="space" aria-hidden="true">
+        <div class="nebula"></div>
+        <div class="stars"></div>
+        <div class="rings">
+          <div class="orbit ecliptic"><i></i></div>
+          <div class="orbit outer"><i></i></div>
+          <svg class="gleam g1"><use href="#star"/></svg>
+          <svg class="gleam g2"><use href="#star"/></svg>
+          <svg class="gleam g3"><use href="#star"/></svg>
         </div>
-        <svg class="art" viewBox="0 0 380 302" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#dad3f3"/><stop offset="1" stop-color="#b5c8cd"/></linearGradient>
-            <g id="bloom" fill="#fffef8" stroke="#73698c" stroke-width=".6">
-              <path d="M0 -5C-9 -13 -15 -1 -7 2C-15 9 -4 15 0 7C6 16 14 7 7 2C18 -3 8 -13 3 -5C7 -16 -6 -16 0 -5Z"/>
-              <circle r="2.6" fill="#e3be60"/>
-            </g>
-            <g id="sprig">
-              <path d="M0 0Q6 -45 -10 -100M0 -28Q19 -63 39 -69M0 -47Q-16 -74 -43 -78M-4 -72L14 -95M20 -59L21 -78" stroke="#3f6153" stroke-width="1.5" fill="none"/>
-              <use href="#bloom" transform="translate(-10 -100) rotate(-12)"/>
-              <use href="#bloom" transform="translate(-43 -78) scale(.78)"/>
-              <use href="#bloom" transform="translate(14 -95) scale(.62)"/>
-              <use href="#bloom" transform="translate(39 -69) scale(.94)"/>
-              <use href="#bloom" transform="translate(21 -78) scale(.58)"/>
-            </g>
-          </defs>
-          <rect x="10" y="24" width="360" height="264" rx="132" fill="url(#sky)"/>
-          <circle cx="189" cy="155" r="117" fill="none" stroke="#f6f4ff" stroke-dasharray="2 5"/>
-          <path d="M188 288Q179 187 122 165M199 288Q194 180 252 151M192 288Q207 174 185 111M196 288Q174 218 98 222M204 287L277 212" stroke="#3f6153" stroke-width="2" fill="none"/>
-          <g fill="#4f7964"><path d="M188 264Q163 258 157 220Q182 233 188 264M205 248Q204 211 245 194Q227 229 205 248M197 212Q167 191 165 158Q194 176 197 212"/></g>
-          <use href="#sprig" transform="translate(122 165) rotate(-20)"/>
-          <use href="#sprig" transform="translate(185 111) rotate(8)"/>
-          <use href="#sprig" transform="translate(252 151) rotate(31)"/>
-          <use href="#sprig" transform="translate(98 222) rotate(-38) scale(.8)"/>
-          <use href="#sprig" transform="translate(277 212) rotate(38) scale(.76)"/>
-          <use href="#sprig" transform="translate(199 192) scale(.68)"/>
-        </svg>
-      </section>
-      <section id="projects" aria-labelledby="heading">
-        <div class="row"><h2 id="heading">精选项目</h2><span class="label">SELECTED WORK</span></div>
-        <article>
-          <div><h3>FoodSurveillance</h3><strong>食安智能溯源与 AI 预警平台</strong></div>
-          <div>
-            <p>一批原料出了问题，哪些菜品和门店会受到影响？平台把进货、投料和供餐记录串联起来，支持按批次反向追溯，也能辅助识别配料表和记录巡检结果。</p>
-            <div class="stack"><span>Spring Boot</span><span>React</span><span>FastAPI</span><span>MySQL</span></div>
-            <a href="https://github.com/GypsophilaOwO/Food-Surveillance">查看项目源码 ↗</a>
+        <div id="sculpture">
+          <div class="stills">
+            <img fetchpriority="high" src="./assets/form-0.webp" width="1440" height="1440" alt="">
           </div>
-        </article>
-      </section>
-    </main>
-    <footer><span>© GypsophilaOwO</span><a href="https://github.com/GypsophilaOwO?tab=repositories">全部仓库 ↗</a></footer>
-  </div>
+          <canvas id="field"></canvas>
+        </div>
+      </div>
+      <div class="art-input" role="group" aria-label="互动粒子雕塑，拖动旋转，轻点散开" data-label="Interactive particles. Drag to turn, tap to scatter.">
+        <div class="drag-helper"><svg class="ico"><use href="#arrow"/></svg><span data-en="Drag">拖动</span><svg class="ico"><use href="#arrow"/></svg></div>
+      </div>
+      <div class="bounds hero-body">
+        <div class="intro">
+          <div class="eyebrow hello entrance" lang="en"><span></span>HELLO, WORLD<i></i></div>
+          <h1 id="profile" aria-label="GypsophilaOwO">
+            <span class="name entrance">Gypsophila</span>
+            <span class="signature entrance"><em>OwO</em><svg class="signature-star" viewBox="0 0 92 84" aria-hidden="true">
+              <use href="#star" x="10" y="15" width="58" height="58"/><use href="#star" x="60" y="0" width="24" height="24"/>
+            </svg></span>
+          </h1>
+          <p class="lead entrance">
+            <span data-en="I build web apps with Java and React,">我用 <b>Java</b> 和 <b>React</b> 构建 Web 应用，</span><br>
+            <span data-en="and explore how AI fits into everyday life.">也在探索 <b>AI</b> 在日常生活里的更多可能。</span>
+          </p>
+          <div class="intro-actions entrance">
+            <a class="pill primary" href="#projects"><span data-en="View my work">浏览作品</span><svg class="ico down"><use href="#arrow"/></svg></a>
+            <a class="pill ghost" href="#about"><span data-en="About me">关于我</span><svg class="ico"><use href="#up-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="bounds hero-bottom entrance">
+        <a class="scroll eye" href="#projects" aria-label="向下浏览" data-label="Scroll to projects"><i></i>SCROLL TO EXPLORE</a>
+        <div class="scene-bar" role="group" aria-label="切换动态场景" data-label="Switch scenes">
+          <div class="scene-caption" aria-live="polite" aria-atomic="true">
+            <span class="scene-title">星尘花序</span>
+            <span class="counter eye"><b>01</b><i></i><span>03</span></span>
+          </div>
+          <div class="scene-buttons">
+            <button type="button" class="circle prev" aria-label="上一场景" data-label="Previous scene"><svg class="ico back"><use href="#arrow"/></svg></button>
+            <button type="button" class="circle next" aria-label="下一场景" data-label="Next scene"><svg class="ico"><use href="#arrow"/></svg></button>
+          </div>
+          <button type="button" class="pause" aria-label="暂停动画" title="暂停动画">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/><path d="m6 5 13 7-13 7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="bounds section" aria-labelledby="heading">
+      <div class="section-title reveal">
+        <div>
+          <div class="eyebrow"><svg class="ico"><use href="#star"/></svg>SELECTED WORK</div>
+          <h2 id="heading" data-en="Featured work">精选作品</h2>
+        </div>
+        <a class="inline-link" target="_blank" rel="noopener noreferrer" href="https://github.com/GypsophilaOwO?tab=repositories"><span data-en="All repositories">全部仓库</span><svg class="ico"><use href="#up-right"/></svg></a>
+      </div>
+      <article class="work reveal" aria-labelledby="project-name">
+        <div class="work-art">
+          <img loading="lazy" class="kitchen" src="./assets/kitchen.jpg" alt="" width="1152" height="864">
+          <div class="mini" aria-label="批次追溯交互示例" data-label="Interactive traceability example">
+            <div class="mini-head"><div class="mini-logo"><svg class="ico"><use href="#leaf"/></svg> FoodSurveillance</div><span data-en="Demo data">模拟数据</span></div>
+            <div class="mini-row">
+              <strong data-en="Trace eggs">鸡蛋批次追溯</strong>
+              <div class="choices"><button data-lot="A" aria-pressed="true" data-en="Lot A">A 批</button><button data-lot="B" aria-pressed="false" data-en="Lot B">B 批</button></div>
+            </div>
+            <div class="mini-content" aria-live="polite" aria-atomic="true">
+            <div class="stat"><b id="total">25</b> <span data-en="eggs">枚鸡蛋</span><span class="middot">·</span>2 <span data-en="batches cooked">锅出品</span></div>
+              <div class="dish">
+                <div><span data-en="Tomato & eggs">番茄炒鸡蛋</span> <small class="meal" data-en="Lunch">午餐</small></div>
+                <div class="track"><i style="--share:80%"></i></div><b>20</b>
+              </div>
+              <div class="dish">
+                <div><span data-en="Onion & eggs">洋葱炒鸡蛋</span> <small data-en="Mixed">混批</small></div>
+                <div class="track"><i style="--share:20%"></i></div><b>5</b>
+              </div>
+            </div>
+            <div class="mini-foot"><i></i><span data-en="One more serving is awaiting verification">另有 1 锅投料待核实</span></div>
+          </div>
+        </div>
+        <div class="work-copy">
+          <div class="eye case-id"><span>01</span> / FULL STACK + AI</div>
+          <h3 id="project-name">FoodSurveillance</h3>
+          <p class="subtitle" data-en="Food traceability and AI risk alerts">食安智能溯源与 AI 预警平台</p>
+          <p class="body-copy" data-en="Which dishes used a particular batch of ingredients? Follow deliveries through the kitchen to individual servings, with label recognition and human-reviewed inspections.">一批原料出了问题，哪些菜品和门店会受到影响？从进货验收、实际投料到每一锅出餐，沿着记录找回原料去向，也能识别配料表、复核巡检结果。</p>
+          <ul class="tags" lang="en"><li>Spring Boot</li><li>React</li><li>FastAPI</li><li>MySQL</li></ul>
+          <div class="project-actions">
+            <button class="pill primary" id="case-open" aria-haspopup="dialog"><span data-en="Explore the case">查看案例</span><svg class="ico"><use href="#arrow"/></svg></button>
+            <a class="inline-link" href="https://github.com/GypsophilaOwO/Food-Surveillance" target="_blank" rel="noopener noreferrer"><span data-en="Source code">项目源码</span><svg class="ico"><use href="#up-right"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="about" class="bounds section" aria-labelledby="about-title">
+      <div class="about-content reveal">
+        <div class="about-copy">
+          <div class="eyebrow"><svg class="ico"><use href="#star"/></svg>ABOUT ME</div>
+          <h2 id="about-title" data-en="About me">关于我</h2>
+          <p class="body-copy" data-en="I'm GypsophilaOwO, a student developer. I like working on both sides of an application, from what happens when you tap a button to how a database keeps a record.">我是 GypsophilaOwO，一名在读大学生。我喜欢顺着一次点击往下追，从页面的反馈，到后端的处理，再到数据库里留下的那条记录。</p>
+          <a class="inline-link" href="https://github.com/GypsophilaOwO" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#git"/></svg><span data-en="My GitHub profile">我的 GitHub</span><svg class="ico"><use href="#up-right"/></svg></a>
+        </div>
+        <div class="layers">
+          <details open name="stack">
+            <summary><span class="eye">01</span><span data-en="Backend engineering">后端开发</span><svg class="ico"><use href="#plus"/></svg></summary>
+            <div><p data-en="When two people draw from the same batch at once, how do we keep stock accurate? I use transactions, row locks and retry receipts to handle concurrent requests.">两个人同时领用一批原料，库存怎么算？我用事务、行锁和请求回执来处理并发扣减与重复提交。</p><span>Java · Spring Boot · MySQL · Redis</span></div>
+          </details>
+          <details name="stack">
+            <summary><span class="eye">02</span><span data-en="Interface development">前端交互</span><svg class="ico"><use href="#plus"/></svg></summary>
+            <div><p data-en="I build interfaces with React. This portfolio is also a creative coding experiment, with flowers, orbits and wings drawn using WebGL.">平时用 React 写界面，也喜欢用代码画画。这个主页里的花、星环和蝴蝶，都是用 WebGL 粒子绘制的。</p><span>React · TypeScript · WebGL</span></div>
+          </details>
+          <details name="stack">
+            <summary><span class="eye">03</span><span data-en="Applied AI">AI 应用</span><svg class="ico"><use href="#plus"/></svg></summary>
+            <div><p data-en="I connect local inference services to web applications and design review steps for uncertain results, such as a blurry ingredient label.">把模型接入应用时，我也关注它看不清、拿不准的情况。比如配料表识别后，让使用者能对照原图改正结果。</p><span>Python · FastAPI · PyTorch · OCR</span></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bounds">
+    <div><img src="./assets/flower.svg" alt="" width="26" height="26"> © <span id="year">2026</span> GypsophilaOwO</div>
+    <a href="#home" class="inline-link"><span data-en="Back to top">回到顶部</span><svg class="ico up"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="case-title" id="case">
+    <div class="dialog-body">
+      <div class="dialog-bar">
+        <div class="eyebrow">FOOD SURVEILLANCE · 01</div>
+        <button type="button" aria-label="关闭案例" data-label="Close case study" class="circle" id="case-close" autofocus><svg class="ico"><use href="#close"/></svg></button>
+      </div>
+      <h2 id="case-title" data-en="Two lots, three servings">两批鸡蛋，三锅菜</h2>
+      <p class="body-copy" data-en="A supplier asks us to check a batch. The recipe alone cannot tell us which servings used it. Switch lots to see how the recorded quantities change. This is a local simulation.">供应商通知核查一批鸡蛋。菜谱只能说明这道菜需要鸡蛋，实际用的是哪一批？切换批次，核对每一锅的投料记录。以下为本地模拟数据。</p>
+      <div class="dialog-filter">
+        <div class="choices"><button data-lot="A" aria-pressed="true" data-en="Lot A">A 批</button><button data-lot="B" aria-pressed="false" data-en="Lot B">B 批</button></div>
+        <strong class="case-total" aria-live="polite"></strong>
+      </div>
+      <div class="case-list">
+        <div data-dish="0"><time>11:00</time><span data-en="Tomato & eggs">番茄炒鸡蛋</span><b></b></div>
+        <div data-dish="1"><time>12:00</time><span data-en="Onion & eggs">洋葱炒鸡蛋</span><b></b></div>
+        <div data-dish="2"><time>17:00</time><span data-en="Tomato & eggs">番茄炒鸡蛋</span><b></b></div>
+        <div class="unknown"><time>18:00</time><span data-en="Onion & eggs">洋葱炒鸡蛋</span><b data-en="Unverified">待核实</b></div>
+      </div>
+      <p class="case-note" data-en="The noon serving used eggs from both lots and appears in both results. Without a complete record, the evening serving is kept separate from confirmed matches.">中午那锅洋葱炒鸡蛋混用了两批鸡蛋，两次查询都能找到它。晚餐那锅缺少投料凭证，单独列为待核实，不计入已确认用量。</p>
+      <a class="inline-link" href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/master/docs/trace-v2.1.md" target="_blank" rel="noopener noreferrer"><span data-en="Read the tracing guide">阅读追溯说明</span><svg class="ico"><use href="#up-right"/></svg></a>
+    </div>
+  </dialog>
 </body>
 </html>
