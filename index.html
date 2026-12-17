@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090911">
   <title>GypsophilaOwO · 开发作品集</title>
-  <meta name="description" content="GypsophilaOwO 的个人开发作品集，记录 Java 后端、React 交互和 AI 应用实践。体验 FoodSurveillance 的原料批次追溯。">
+  <meta name="description" content="GypsophilaOwO 的个人开发作品集，记录 Java 后端、React 交互和 AI 应用实践。体验 FoodSurveillance 的批次追溯与人工复核演练。">
   <link rel="canonical" href="https://gypsophilaowo.cn/">
   <meta property="og:title" content="GypsophilaOwO · 开发作品集">
   <meta property="og:description" content="Java · React · AI。浏览我的互动作品和开发记录。">
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://gypsophilaowo.cn/">
   <meta property="og:image" content="https://gypsophilaowo.cn/assets/cover.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/flower.svg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=250p1">
   <script defer fetchpriority="high" src="./assets/sculptures.js"></script>
   <script defer fetchpriority="high" src="./sky.js"></script>
   <script defer fetchpriority="high" src="./main.js"></script>
@@ -149,13 +149,18 @@
           </div>
         </div>
         <div class="work-copy">
-          <div class="eye case-id"><span>01</span> / FULL STACK + AI</div>
+          <div class="eye case-id">
+            <a href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/b3b60ca3a84d2606d681efbf58ebbb8dc9b25012/docs/quality-v2.4.1.md" target="_blank" rel="noopener noreferrer" data-en="v2.4.1 Stable">v2.4.1 稳定版</a>
+            <span aria-hidden="true">/</span>
+            <a class="preview" href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/master/docs/review-workbench-v2.5.md" target="_blank" rel="noopener noreferrer" data-en="v2.5.0 Preview">v2.5.0 开发预览</a>
+          </div>
           <h3 id="project-name">FoodSurveillance</h3>
           <p class="subtitle" data-en="Food traceability and AI risk alerts">食安智能溯源与 AI 预警平台</p>
-          <p class="body-copy" data-en="Which dishes used a particular batch of ingredients? Follow deliveries through the kitchen to individual servings, with label recognition and human-reviewed inspections.">一批原料出了问题，哪些菜品和门店会受到影响？从进货验收、实际投料到每一锅出餐，沿着记录找回原料去向，也能识别配料表、复核巡检结果。</p>
+          <p class="body-copy" data-en="Which dishes used this lot of eggs? Trace each delivery to the kitchen, then see how an inspector can revise an AI alert or record a second opinion without changing the case.">一批鸡蛋用在了哪几锅菜里？从进货到出餐，沿着投料记录查清去向。遇到 AI 预警，还能对照建档原判、人工复核意见和工单的实际变化。</p>
           <ul class="tags" lang="en"><li>Spring Boot</li><li>React</li><li>FastAPI</li><li>MySQL</li></ul>
           <div class="project-actions">
-            <button class="pill primary" id="case-open" aria-haspopup="dialog"><span data-en="Explore the case">查看案例</span><svg class="ico"><use href="#arrow"/></svg></button>
+            <button class="pill primary" id="case-open" aria-haspopup="dialog"><span data-en="Trace a lot">批次追溯</span><svg class="ico"><use href="#arrow"/></svg></button>
+            <a class="inline-link" href="./review.html" target="_blank" rel="noopener noreferrer"><span data-en="Review (中文)">复核演练</span><svg class="ico"><use href="#up-right"/></svg></a>
             <a class="inline-link" href="https://github.com/GypsophilaOwO/Food-Surveillance" target="_blank" rel="noopener noreferrer"><span data-en="Source code">项目源码</span><svg class="ico"><use href="#up-right"/></svg></a>
           </div>
         </div>
