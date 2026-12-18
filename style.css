@@ -276,6 +276,20 @@ html:has(dialog[open]){overflow:hidden}
 .case-list .unknown b{color:#ffd79c}
 .case-list .other{opacity:.54}
 .dialog-body .inline-link{color:var(--accent)}
+#recall .dialog-filter{flex-wrap:wrap;gap:10px}
+#recall .dialog-filter>span{color:#ffd79c;font-size:12px}
+.drill{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:14px;font-variant-numeric:tabular-nums}
+.drill>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.drill strong{font-size:18px}
+.drill-bar{margin:14px 0 10px;height:9px;border-radius:9px;background:#afa0ed;overflow:hidden}
+.drill-bar i{height:100%;background:#9aefbf;transition:width .4s var(--ease)}
+.drill-labels{color:#9aefbf;font-size:13px}
+.drill-labels>span:last-child{color:#d0c3ff}
+.drill-state{border-top:1px solid var(--line);margin-top:18px;padding-top:15px;line-height:1.6}
+.drill-state strong{color:#ffd79c;font-size:14px}
+.approved .drill-state strong{color:#9aefbf}
+.drill-state span{flex:1 1 170px;color:#deddef}
+@media(max-width:480px){#recall .choices button{padding-inline:10px}.drill{padding:13px}}
 html[lang=en] .lead{letter-spacing:0;line-height:1.75}
 html[lang=en] .pill{letter-spacing:0}
 html[lang=en] .scene-title{letter-spacing:.01em}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090911">
   <title>GypsophilaOwO · 开发作品集</title>
-  <meta name="description" content="GypsophilaOwO 的个人开发作品集，记录 Java 后端、React 交互和 AI 应用实践。体验 FoodSurveillance 的批次追溯与人工复核演练。">
+  <meta name="description" content="GypsophilaOwO 的个人开发作品集，记录 Java 后端、React 交互和 AI 应用实践。体验 FoodSurveillance 的批次追溯、跨店召回与人工复核演练。">
   <link rel="canonical" href="https://gypsophilaowo.cn/">
   <meta property="og:title" content="GypsophilaOwO · 开发作品集">
   <meta property="og:description" content="Java · React · AI。浏览我的互动作品和开发记录。">
@@ -13,10 +13,10 @@
   <meta property="og:url" content="https://gypsophilaowo.cn/">
   <meta property="og:image" content="https://gypsophilaowo.cn/assets/cover.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/flower.svg">
-  <link rel="stylesheet" href="./style.css?v=250p1">
+  <link rel="stylesheet" href="./style.css?v=250p2">
   <script defer fetchpriority="high" src="./assets/sculptures.js"></script>
   <script defer fetchpriority="high" src="./sky.js"></script>
-  <script defer fetchpriority="high" src="./main.js"></script>
+  <script defer fetchpriority="high" src="./main.js?v=250p2"></script>
   <link rel="preload" as="image" media="(prefers-reduced-motion: reduce)" href="./assets/form-0.webp">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/manrope-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/instrument-italic.woff2">
@@ -152,14 +152,15 @@
           <div class="eye case-id">
             <a href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/b3b60ca3a84d2606d681efbf58ebbb8dc9b25012/docs/quality-v2.4.1.md" target="_blank" rel="noopener noreferrer" data-en="v2.4.1 Stable">v2.4.1 稳定版</a>
             <span aria-hidden="true">/</span>
-            <a class="preview" href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/master/docs/review-workbench-v2.5.md" target="_blank" rel="noopener noreferrer" data-en="v2.5.0 Preview">v2.5.0 开发预览</a>
+            <a class="preview" href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/master/docs/trace-rehearsal-v2.5.md" target="_blank" rel="noopener noreferrer" data-en="v2.5.0 Preview · Phase 2">v2.5.0 预览 · 第二阶段</a>
           </div>
           <h3 id="project-name">FoodSurveillance</h3>
           <p class="subtitle" data-en="Food traceability and AI risk alerts">食安智能溯源与 AI 预警平台</p>
-          <p class="body-copy" data-en="Which dishes used this lot of eggs? Trace each delivery to the kitchen, then see how an inspector can revise an AI alert or record a second opinion without changing the case.">一批鸡蛋用在了哪几锅菜里？从进货到出餐，沿着投料记录查清去向。遇到 AI 预警，还能对照建档原判、人工复核意见和工单的实际变化。</p>
+          <p class="body-copy" data-en="Which dishes used this lot of eggs? Follow the kitchen records, compare recall tasks at two sites, or see how an inspector reviews an AI alert.">一批鸡蛋用在了哪几锅菜里？沿着投料记录查清去向，再看看同一批原料送到两家门店后，如何分别核对库存、跟进召回，以及如何人工复核 AI 预警。</p>
           <ul class="tags" lang="en"><li>Spring Boot</li><li>React</li><li>FastAPI</li><li>MySQL</li></ul>
           <div class="project-actions">
             <button class="pill primary" id="case-open" aria-haspopup="dialog"><span data-en="Trace a lot">批次追溯</span><svg class="ico"><use href="#arrow"/></svg></button>
+            <button class="inline-link" id="recall-open" aria-haspopup="dialog"><span data-en="Recall">跨店召回</span><svg class="ico"><use href="#arrow"/></svg></button>
             <a class="inline-link" href="./review.html" target="_blank" rel="noopener noreferrer"><span data-en="Review (中文)">复核演练</span><svg class="ico"><use href="#up-right"/></svg></a>
             <a class="inline-link" href="https://github.com/GypsophilaOwO/Food-Surveillance" target="_blank" rel="noopener noreferrer"><span data-en="Source code">项目源码</span><svg class="ico"><use href="#up-right"/></svg></a>
           </div>
@@ -215,6 +216,28 @@
       </div>
       <p class="case-note" data-en="The noon serving used eggs from both lots and appears in both results. Without a complete record, the evening serving is kept separate from confirmed matches.">中午那锅洋葱炒鸡蛋混用了两批鸡蛋，两次查询都能找到它。晚餐那锅缺少投料凭证，单独列为待核实，不计入已确认用量。</p>
       <a class="inline-link" href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/master/docs/trace-v2.1.md" target="_blank" rel="noopener noreferrer"><span data-en="Read the tracing guide">阅读追溯说明</span><svg class="ico"><use href="#up-right"/></svg></a>
+    </div>
+  </dialog>
+  <dialog aria-labelledby="recall-title" id="recall">
+    <div class="dialog-body">
+      <div class="dialog-bar">
+        <div class="eyebrow">FOOD SURVEILLANCE · 02</div>
+        <button type="button" aria-label="关闭演练" data-label="Close drill" class="circle" id="recall-close" autofocus><svg class="ico"><use href="#close"/></svg></button>
+      </div>
+      <h2 id="recall-title" data-en="One lot, two sites">一批莲藕，两家门店</h2>
+      <p class="body-copy" data-en="Lot D21-6-054 went into six batches of food. One site has passed review. Can we close the case? Compare the records below.">批次 D21-6-054 分送两处，共用在 6 锅菜里。一家已经通过复核，能否结案？切换门店核对收货与处置记录。</p>
+      <div class="dialog-filter">
+        <div class="choices"><button data-site="0" aria-pressed="true" data-en="Central kitchen">中央厨房</button><button data-site="1" aria-pressed="false" data-en="Community meals">社区助餐</button></div>
+        <span data-en="Simulation">模拟演练</span>
+      </div>
+      <div class="drill" aria-live="polite" aria-atomic="true">
+        <div><span data-en="Received">到货总量</span><strong id="incoming">1,060 g</strong></div>
+        <div class="drill-bar" aria-hidden="true"><i></i></div>
+        <div class="drill-labels"><span><span data-en="Used in 3 batches">3 锅投料</span> <b id="used">560 g</b></span><span><span data-en="Balance">账面结余</span> <b>500 g</b></span></div>
+        <div class="drill-state"><strong id="site-state"></strong><span id="site-step"></span></div>
+      </div>
+      <p class="case-note" data-en="Keep the case open. Both sites must pass review before closure. Releasing the lot is a separate step. This simulation makes no changes to any ledger.">还不能结案。两家都通过复核后，才能结案并单独解除批次限制。这里只演示模拟记录，切换门店不会写入任何账本。</p>
+      <a class="inline-link" href="https://github.com/GypsophilaOwO/Food-Surveillance/blob/master/docs/trace-rehearsal-v2.5.md" target="_blank" rel="noopener noreferrer"><span data-en="Explore all seven drills (中文)">查看全部七组演练</span><svg class="ico"><use href="#up-right"/></svg></a>
     </div>
   </dialog>
 </body>

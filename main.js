@@ -162,10 +162,10 @@
   }
   $('.prev').addEventListener('click',()=>changeScene(-1));
   $('.next').addEventListener('click',()=>changeScene(1));
-  const modal=$('#case');
+  const modal=$('#case'),recall=$('#recall');
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&header.classList.contains('expanded')){closeMenu();menu.focus();}
-    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||modal.open||stage.getBoundingClientRect().bottom<innerHeight*.5)return;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||modal.open||recall.open||stage.getBoundingClientRect().bottom<innerHeight*.5)return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault();changeScene(e.key==='ArrowRight'?1:-1);
     }
@@ -197,19 +197,35 @@
     lot=el.dataset.lot;renderLot();
     if(!paused)$('#total').animate([{opacity:.25,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:380});
   }));
-  const openCase=$('#case-open');
-  function closeCase(){
-    if(modal.close)modal.close();
-    else modal.removeAttribute('open');
+  for(const dialog of [modal,recall]){
+    const opener=$('#'+dialog.id+'-open'),closer=$('#'+dialog.id+'-close');
+    function closeDialog(){
+      if(dialog.close)dialog.close();
+      else {dialog.removeAttribute('open');opener.focus({preventScroll:true});}
+    }
+    opener.addEventListener('click',()=>{
+      if(dialog.showModal)dialog.showModal();
+      else {dialog.setAttribute('open','');closer.focus();}
+      dialog.scrollTop=0;
+    });
+    closer.addEventListener('click',closeDialog);
+    dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
+    dialog.addEventListener('close',()=>opener.focus({preventScroll:true}));
   }
-  openCase.addEventListener('click',()=>{
-    if(modal.showModal)modal.showModal();
-    else {modal.setAttribute('open','');$('#case-close').focus();}
-    modal.scrollTop=0;
-  });
-  $('#case-close').addEventListener('click',closeCase);
-  modal.addEventListener('click',e=>{if(e.target===modal)closeCase();});
-  modal.addEventListener('close',()=>openCase.focus({preventScroll:true}));
+  // Frozen demonstration figures from the D21-6-054 simulation.
+  let site=0;
+  function renderRecall(){
+    const used=site?1280:560,received=used+500;
+    all('[data-site]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===site)));
+    $('#incoming').textContent=received.toLocaleString('en-US')+' g';
+    $('#used').textContent=used.toLocaleString('en-US')+' g';
+    $('.drill-bar i').style.width=100*used/received+'%';
+    $('#site-state').textContent=site?tr('复核通过','Approved'):tr('待签收','Pending');
+    $('#site-step').textContent=site?tr('本店已核对回执，等待另一家完成处置。','Receipt checked. Waiting for the other site.'):
+      tr('先签收任务，清点结余并提交隔离凭据。','Accept the task, check the balance and document the hold.');
+    recall.classList.toggle('approved',!!site);
+  }
+  all('[data-site]').forEach((el,i)=>el.addEventListener('click',()=>{site=i;renderRecall();}));
 
   const translations=all('[data-en]').map(el=>[el,Array.from(el.childNodes)]);
   const labels=all('[data-label]').map(el=>[el,el.getAttribute('aria-label')]);
@@ -223,7 +239,7 @@
     labels.forEach(([el,zh])=>el.setAttribute('aria-label',tr(zh,el.dataset.label)));
     $('#language').textContent=tr('EN','中');
     $('#language').setAttribute('aria-label',tr('Switch to English','切换到中文'));
-    checkSound();pauseMotion(paused);caption();renderLot();track();
+    checkSound();pauseMotion(paused);caption();renderLot();renderRecall();track();
   }
   language();
   $('#language').addEventListener('click',()=>{
