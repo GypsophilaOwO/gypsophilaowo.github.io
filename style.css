@@ -237,7 +237,9 @@ h3{font-weight:600;font-size:clamp(34px,3.15vw,54px);line-height:1.15;letter-spa
 .tags{list-style:none;font-size:13px;color:#cfcede}
 .tags li{border:1px solid var(--line);padding:5px 13px;border-radius:50px}
 .project-actions{margin-top:30px;gap:14px clamp(15px,1.7vw,28px)}
+.project-examples{display:flex;align-items:center;gap:inherit;flex-wrap:wrap}
 .project-actions .inline-link{min-height:40px}
+.work-copy .body-copy{text-wrap:pretty}
 .project-actions .pill{height:48px;font-size:14px;gap:14px;padding:0 22px}
 .about-content{display:grid;grid-template-columns:.86fr 1fr;gap:13%;align-items:start}
 .about-copy .inline-link{color:var(--accent)}
@@ -404,7 +406,9 @@ html[lang=en] .body-copy{line-height:1.75}
   .work-art{aspect-ratio:1.15;min-height:clamp(267px,78vw,320px);border-radius:18px}
   .mini{font-size:clamp(11.5px,3.25vw,15px);width:88%;padding:1.35em}
   .dish{gap:.8em}
-  .project-actions{gap:8px 15px}
+  .project-actions{gap:8px 12px}
+  .project-actions .pill,.project-examples{width:100%}
+  .project-examples{justify-content:space-between}
   .work-copy .pill{font-size:13px;gap:10px;padding:0 17px;height:45px}
   .work{gap:25px}
   .layers summary{font-size:18px;gap:16px}
