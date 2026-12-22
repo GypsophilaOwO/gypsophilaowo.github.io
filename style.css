@@ -426,6 +426,9 @@ html[lang=en] .body-copy{line-height:1.75}
   .hero-body{bottom:13.5%}
   .hero-bottom{bottom:4%}
 }
+@media(max-width:430px){
+  .work-copy .tags{max-width:270px}
+}
 @media(max-width:365px){
   .mini{font-size:11px;padding:1.1em}
   .scene-bar,.scene-caption{gap:10px}
